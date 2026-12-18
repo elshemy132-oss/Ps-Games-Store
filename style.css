@@ -1,0 +1,1002 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background: radial-gradient(circle at top, #1a0f2e, #090414);
+color:white;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(18, 6, 31, 0.85);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo img{
+height:80px;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:600;
+}
+
+nav a:hover{
+color:#d84cff;
+}
+
+/* CART ICON */
+.cart-icon{
+font-size:24px;
+position:relative;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cart-icon.bounce{
+animation:cartBounce 0.4s ease;
+}
+
+#cart-count{
+position:absolute;
+top:-10px;
+right:-12px;
+background:red;
+padding:3px 8px;
+border-radius:50%;
+font-size:12px;
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),
+    rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    gap:15px;
+}
+
+.hero h1{
+    font-size:70px;
+    color:#d84cff;
+    text-shadow:0 0 20px rgba(216,76,255,0.4);
+    margin:0;
+}
+
+.hero p{
+    margin:0;
+    font-size:22px;
+}
+
+.hero button{
+    padding:15px 35px;
+    background:linear-gradient(135deg, #d84cff, #8b2fff);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.05);
+}
+
+/* مهم جدًا */
+.since{
+    font-size:18px;
+    font-weight:600;
+    color:#d84cff;
+    margin:0;
+}
+/* GAMES */
+.games{
+padding:80px 8%;
+}
+
+.games h2{
+text-align:center;
+margin-bottom:40px;
+font-size:40px;
+color:#d84cff;
+}
+
+.search{
+text-align:center;
+margin-bottom:40px;
+}
+
+.search input{
+width:400px;
+max-width:90%;
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+.game-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+/* CARDS */
+.card{
+background:linear-gradient(145deg, #1a0f2e, #12061f);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:15px;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 15px 40px rgba(216,76,255,0.25);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+transition:0.3s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card h3{
+padding:15px;
+}
+
+.card p{
+padding:0 15px;
+color:#00ff99;
+font-weight:bold;
+}
+
+.card button{
+margin:15px;
+padding:12px;
+width:calc(100% - 30px);
+
+background:linear-gradient(135deg, #d84cff, #8b2fff);
+border:none;
+border-radius:8px;
+
+color:white;
+cursor:pointer;
+
+transition:0.3s;
+}
+
+.card button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(216,76,255,0.5);
+}
+
+
+.card button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(216,76,255,0.5);
+}
+
+/* ABOUT + CONTACT */
+.about,
+.contact{
+padding:80px 8%;
+text-align:center;
+}
+
+.about h2,
+.contact h2{
+color:#d84cff;
+margin-bottom:20px;
+}
+
+.contact form{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:600px;
+margin:auto;
+}
+
+.contact input,
+.contact textarea{
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+.contact textarea{
+height:150px;
+}
+
+.contact button{
+padding:15px;
+background:#d84cff;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+background:#12061f;
+padding:25px;
+text-align:center;
+margin-top:50px;
+}
+
+/* CART BOX */
+.cart-box{
+position:fixed;
+top:0;
+right:0;
+width:380px;
+height:100vh;
+
+background:rgba(15,10,30,0.55);
+backdrop-filter:blur(0px);
+
+color:white;
+padding:20px;
+
+z-index:9999;
+overflow-y:auto;
+
+transform:translateX(120%) scale(0.95);
+opacity:0;
+pointer-events:none;
+
+transition:all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+box-shadow:-10px 0 60px rgba(0,0,0,0.6);
+}
+
+.cart-box.show{
+opacity:1;
+pointer-events:auto;
+
+background:rgba(15,10,30,0.75);
+backdrop-filter:blur(25px);
+
+animation:ps5CartOpen 0.55s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+/* OVERLAY */
+#overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.4);
+z-index:9998;
+
+opacity:0;
+visibility:hidden;
+
+backdrop-filter:blur(0px);
+
+transition:
+opacity 0.4s ease,
+backdrop-filter 0.4s ease;
+}
+
+#overlay.show{
+opacity:1;
+visibility:visible;
+
+backdrop-filter:blur(6px);
+}
+
+/* CART ITEMS */
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding:10px;
+
+background:rgba(255,255,255,0.05);
+border-radius:10px;
+
+animation:itemIn 0.3s ease forwards;
+}
+
+@keyframes itemIn{
+from{
+opacity:0;
+transform:translateX(20px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+.cart-item button{
+background:red;
+border:none;
+color:white;
+padding:5px;
+cursor:pointer;
+}
+
+/* CART BOUNCE */
+@keyframes cartBounce {
+0%{transform:scale(1);}
+30%{transform:scale(1.3);}
+50%{transform:scale(0.9);}
+70%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* GAME MODAL */
+.game-modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+z-index:10000;
+}
+
+.game-modal-content{
+background:#12061f;
+padding:25px;
+border-radius:15px;
+width:400px;
+text-align:center;
+box-shadow:0 0 40px rgba(216,76,255,0.3);
+animation:popIn 0.3s ease;
+position:relative;
+}
+
+.game-modal-content img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.close-modal{
+position:absolute;
+top:10px;
+right:15px;
+font-size:25px;
+cursor:pointer;
+}
+
+@keyframes popIn{
+from{
+transform:scale(0.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+.search input{
+background:#150b23;
+color:white;
+border:1px solid rgba(216,76,255,0.3);
+outline:none;
+transition:0.3s;
+}
+
+.search input:focus{
+border-color:#d84cff;
+box-shadow:0 0 15px rgba(216,76,255,0.4);
+}
+/* TOAST */
+.toast{
+position:fixed;
+top:90px;
+left:50%;
+transform:translateX(-50%) translateY(-20px);
+
+background:rgba(20, 10, 40, 0.95);
+color:#fff;
+
+padding:14px 22px;
+border-radius:12px;
+
+font-weight:600;
+font-size:14px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+opacity:0;
+transition:0.35s ease;
+
+z-index:20000;
+
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+:root{
+--ps-blue:#2563eb;
+}
+body.light{
+background:#ffffff;
+color:#0f172a;
+}
+
+/* NAV - SKY BLUE TOP BAR */
+body.light nav{
+background:linear-gradient(135deg,var(--ps-blue),#60a5fa);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+body.light nav a{
+color:white;
+}
+
+body.light nav a:hover{
+color:#e0f2fe;
+}
+
+/* HERO */
+body.light .hero{
+background:
+linear-gradient(120deg, rgba(255,255,255,.2), rgba(37,99,235,.25)),
+url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3');
+background-size:cover;
+background-position:center;
+}
+
+body.light .hero h1{
+color:#2563eb;
+text-shadow:0 0 10px rgba(37,99,235,0.2);
+}
+/* CARDS */
+body.light .card{
+background:#ffffff;
+border:1px solid rgba(0,0,0,0.06);
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+color:#0f172a;
+}
+
+/* PRICE */
+body.light .card p{
+color:#16a34a;
+}
+
+/* CART */
+body.light .cart-box{
+background:#f8fbff;
+color:#0f172a;
+}
+
+/* BUTTONS */
+body.light .card button,
+body.light .hero button{
+background:linear-gradient(135deg,#2563eb,#60a5fa);
+}
+
+/* SEARCH */
+body.light .search input{
+background:#ffffff;
+color:var(--ps-blue);
+border:1px solid rgba(37,99,235,0.25);
+}
+
+body.light .search input::placeholder{
+color:rgba(37,99,235,0.6);
+}
+
+body.light .search input:focus{
+border-color:var(--ps-blue);
+box-shadow:0 0 12px rgba(37,99,235,0.25);
+}
+/* TOAST */
+body.light .toast{
+background:#2563eb;
+color:white;
+}
+.right-side{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+#themeToggle{
+background:none;
+border:none;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+.particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.particles::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(circle, rgba(255,255,255,0.08) 2px, transparent 2px);
+background-size:50px 50px;
+animation:moveParticles 20s linear infinite;
+}
+
+@keyframes moveParticles{
+from{transform:translateY(0);}
+to{transform:translateY(-50%);}
+}
+.cart-box .clear-btn,
+.cart-box .close-btn{
+width:100%;
+margin-top:10px;
+padding:12px 14px;
+
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.1);
+
+font-weight:600;
+cursor:pointer;
+
+backdrop-filter:blur(10px);
+transition:0.25s ease;
+
+letter-spacing:0.5px;
+}
+.cart-box .clear-btn{
+background:rgba(255, 0, 60, 0.15);
+color:#ff3b5c;
+border:1px solid rgba(255, 59, 92, 0.3);
+box-shadow:0 0 15px rgba(255, 59, 92, 0.15);
+}
+
+.cart-box .clear-btn:hover{
+background:rgba(255, 0, 60, 0.3);
+transform:translateY(-2px) scale(1.02);
+box-shadow:0 0 25px rgba(255, 59, 92, 0.35);
+}
+.cart-box .close-btn{
+background:rgba(255,255,255,0.08);
+color:white;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+body.light .cart-box .close-btn{
+color:#0f172a;
+background:rgba(0,0,0,0.05);
+border:1px solid rgba(0,0,0,0.1);
+}
+
+.cart-box .close-btn:hover{
+background:rgba(255,255,255,0.15);
+transform:translateY(-2px) scale(1.02);
+box-shadow:0 0 20px rgba(255,255,255,0.1);
+}
+@keyframes ps5CartOpen{
+0%{
+transform:translateX(120%) scale(0.95);
+}
+
+70%{
+transform:translateX(-3px) scale(1.005);
+}
+
+100%{
+transform:translateX(0) scale(1);
+}
+}
+#gameVersions{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    gap:10px;
+    margin:15px 0;
+}
+
+/* PS5 Glass buttons */
+#gameVersions button{
+    flex:1;
+    padding:10px;
+
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.15);
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+
+    color:white;
+    cursor:pointer;
+
+    transition:0.25s ease;
+    font-size:12px;
+
+    box-shadow:0 0 10px rgba(216,76,255,0.15);
+}
+
+/* hover glow */
+#gameVersions button:hover{
+    transform:translateY(-2px) scale(1.05);
+    background:rgba(255,255,255,0.15);
+    border-color:rgba(216,76,255,0.4);
+    box-shadow:0 0 25px rgba(216,76,255,0.35);
+}
+
+/* ADD TO CART button PS5 glass */
+#modalAddBtn{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.15);
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+
+    color:white;
+    cursor:pointer;
+
+    transition:0.25s ease;
+    font-size:14px;
+
+    box-shadow:0 0 12px rgba(216,76,255,0.2);
+}
+
+/* hover glow */
+#modalAddBtn:hover{
+    transform:translateY(-2px) scale(1.05);
+    background:rgba(255,255,255,0.15);
+    border-color:rgba(216,76,255,0.5);
+    box-shadow:0 0 28px rgba(216,76,255,0.4);
+}
+.game-type{
+    display:block;
+    margin:10px 15px 0;
+    font-size:12px;
+    font-weight:600;
+    color:#d84cff;
+    letter-spacing:1px;
+}
+.price-anim{
+    transition:0.2s;
+    transform:scale(1.2);
+    opacity:0.5;
+}
+#gameVersions button.active{
+    background:linear-gradient(135deg,#00a2ff,#0066ff);
+    transform:scale(1.05);
+    box-shadow:0 0 15px rgba(0,162,255,0.5);
+}
+#modalAddBtn:active{
+    transform:scale(0.95);
+}.about-page{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.about-page h1{
+    font-size:45px;
+    color:#d84cff;
+    margin-bottom:20px;
+}
+
+.about-page p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.6;
+    opacity:0.8;
+}
+
+/* GRID */
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+
+.about-box{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    padding:25px;
+    transition:0.3s;
+}
+
+.about-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(216,76,255,0.3);
+}
+.about-buttons{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.cart-info{
+    display:flex;
+    flex-direction:column;
+}
+
+.cart-actions{
+    display:flex;
+    gap:5px;
+    align-items:center;
+}
+
+.cart-actions button{
+    padding:5px 8px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+nav a.active {
+    color: #d84cff;
+    border-bottom: 2px solid #d84cff;
+    text-shadow: 0 0 10px rgba(216,76,255,0.5);
+}
+html{
+    scroll-behavior:smooth;
+}
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.6s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+.add-btn{
+    transition:0.2s ease;
+}
+
+.add-btn:active{
+    transform:scale(0.95);
+}
+nav a.active {
+    color: #d84cff;
+    text-shadow: 0 0 10px rgba(216,76,255,0.6);
+    border-bottom: 2px solid #d84cff;
+    padding-bottom: 5px;
+}
+@media (max-width: 768px){
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .hero button{
+        padding:12px 25px;
+        font-size:16px;
+    }
+
+    .since{
+        font-size:14px;
+    }
+}
+@media (max-width: 768px){
+
+    nav{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    nav ul{
+        flex-direction:column;
+        gap:10px;
+        padding:0;
+    }
+
+    .right-side{
+        display:flex;
+        justify-content:center;
+        gap:10px;
+    }
+}
+@media (max-width: 768px){
+
+    .game-container{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:15px;
+        padding:10px;
+    }
+
+    .card img{
+        width:100%;
+        height:auto;
+    }
+}
+@media (max-width: 768px){
+
+    .cart-box{
+        width:90%;
+        left:5%;
+    }
+
+    .game-modal-content{
+        width:90%;
+    }
+}                    
+.subscription{
+    padding:70px 5%;
+    text-align:center;
+}
+
+.subscription h2{
+    margin-bottom:30px;
+    font-size:35px;
+}
+
+.sub-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.sub-card{
+    width:280px;
+    padding:25px;
+    border-radius:15px;
+    background:#151515;
+    box-shadow:0 0 15px rgba(138,43,226,.4);
+    transition:.3s;
+}
+
+.sub-card:hover{
+    transform:translateY(-10px);
+}
+
+.sub-card h3{
+    margin-bottom:10px;
+}
+
+.sub-card p{
+    margin-bottom:15px;
+}
+
+.sub-card span{
+    display:block;
+    font-size:28px;
+    color:#9b59ff;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.sub-card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+#subscription{
+    scroll-margin-top: 100px;
+}
+.sub-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.contact-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+
+.whatsapp-btn,
+.messenger-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.whatsapp-btn{
+    background:#25D366;
+}
+
+.messenger-btn{
+    background:#0084FF;
+}
+
+.whatsapp-btn i,
+.messenger-btn i{
+    font-size:20px;
+}
+
+.whatsapp-btn:hover,
+.messenger-btn:hover{
+    transform:scale(1.05);
+    transition:.3s;
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ps Games Store</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeCart()"></div>
+
+<!-- CART -->
+<div id="cartBox" class="cart-box">
+    
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+    <h3 id="totalPrice">Total: $0</h3>
+
+    <button class="close-btn" onclick="closeCart()">Close</button>
+
+</div>
+<!-- modal -->
+<div id="gameModal" class="game-modal">
+
+    <div class="game-modal-content">
+
+        <span class="close-modal" onclick="closeGameDetails()">×</span>
+
+        <img id="modalImg" src="">
+        <h2 id="modalTitle"></h2>
+        <p id="modalPrice"></p>
+
+        
+        <!-- versions -->
+        <div id="gameVersions">
+            <button onclick="selectVersion('Primary PS5')">Primary PS5</button>
+            <button onclick="selectVersion('Primary PS4')">Primary PS4</button>
+            <button onclick="selectVersion('Secondary')">Secondary</button>
+        </div>
+
+
+        <button id="modalAddBtn">Add To Cart</button>
+
+    </div>
+
+</div>
+<!-- NAV -->
+<nav>
+    <div class="logo">
+        <img src="images/logo.png" height="60">
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#subscription">Subscription</a></li>
+        <li><a href="about.html">About</a></li>
+
+    </ul>
+
+    <div class="right-side">
+        <button id="themeToggle" onclick="toggleTheme()" class="mode-btn">🌓</button>
+
+        <div class="cart-icon" onclick="openCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </div>
+</nav>
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="particles"></div>
+
+    <h1>Ps Games Store</h1>
+
+    <p>Best PlayStation Games</p>
+
+    <span class="since">🎮 Since 2022</span>
+
+    <button onclick="scrollToGames()">Shop Now</button>
+</section>
+
+<section class="subscription" id="subscription">
+
+    <h2>PlayStation Subscriptions</h2>
+
+    <div class="sub-container">
+
+        <!-- ESSENTIAL -->
+
+        <div class="sub-card"
+             data-ps5="400"
+             data-ps4="200"
+             data-secondary="100">
+            <img src="images/essential.avif">
+            <h3>PS Plus Essential - 1 Month</h3>
+            <p>Monthly Free Games</p>
+            <span>600 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="900"
+             data-ps4="350"
+             data-secondary="150">
+            <img src="images/essential.avif">
+            <h3>PS Plus Essential - 3 Months</h3>
+            <p>Monthly Free Games</p>
+            <span>1300 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="1850"
+             data-ps4="550"
+             data-secondary="300">
+            <img src="images/essential.avif">
+            <h3>PS Plus Essential - 12 Months</h3>
+            <p>Monthly Free Games</p>
+            <span>200 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <!-- EXTRA -->
+
+        <div class="sub-card"
+             data-ps5="600"
+             data-ps4="350"
+             data-secondary="100">
+            <img src="images/extra.png">
+              <h3>PS Plus Extra - 1  Months</h3>
+            <p>Hundreds Of Games</p>
+            <span>800 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="1400"
+             data-ps4="500"
+             data-secondary="250">
+            <img src="images/extra.png">
+            <h3>PS Plus Extra - 3 Months</h3>
+            <p>Hundreds Of Games</p>
+            <span>1800 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="3300"
+             data-ps4="1000"
+             data-secondary="800">
+            <img src="images/extra1.jpg">
+            <h3>PS Plus Extra - 12 Months</h3>
+            <p>Hundreds Of Games</p>
+            <span>4100 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <!-- DELUXE -->
+
+        <div class="sub-card"
+             data-ps5="650"
+             data-ps4="450"
+             data-secondary="150">
+            <img src="images/premium.png">
+            <h3>PS Plus Deluxe - 1 Month</h3>
+            <p>Premium Benefits</p>
+            <span>900 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="1500"
+             data-ps4="650"
+             data-secondary="225">
+            <img src="images/premium.png">
+              <h3>PS Plus Deluxe - 3 Month</h3>
+            <p>Premium Benefits</p>
+            <span>1900 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+        <div class="sub-card"
+             data-ps5="3400"
+             data-ps4="1100"
+             data-secondary="950">
+            <img src="images/premium1.webp">
+            <h3>PS Plus Deluxe - 12 Months</h3>
+            <p>Premium Benefits</p>
+            <span>4300 EGP</span>
+            <button class="add-btn">Subscribe</button>
+        </div>
+
+    </div>
+
+</section>
+<!-- GAMES -->
+<section class="games" id="games">
+<div class="search">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Games..."
+        onkeyup="searchGames()"
+    >
+</div>
+
+<div class="game-container">
+
+
+<div class="card"
+data-ps5="550 EGP"
+data-ps4="250 EGP"
+data-secondary="300 EGP">
+<img src="images/fc26.jpg">
+<h3>EA FC 26</h3>
+<p>1050 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="900 EGP"
+data-ps4="0 EGP"
+data-secondary="600 EGP">
+<img src="images/spiderman2.jpg">
+<h3>Spider-Man 2</h3>
+<p>1600 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="600"
+data-ps4="475"
+data-secondary="400">
+<img src="images/gowr.webp">
+<h3>God Of War Ragnarok</h3>
+<p>1100 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="400"
+data-ps4="350"
+data-secondary="300">
+<img src="images/gta.jpg">
+<h3>GTA 5</h3>
+<p>900 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="1200"
+data-ps4="0"
+data-secondary="700">
+<img src="images/wukong.jpg">
+<h3>Black Myth Wukong</h3>
+<p>1700 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="450"
+data-ps4="375"
+data-secondary="300">
+<img src="images/rdr2.webp">
+<h3>Red Dead Redemption 2</h3>
+<p>900 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="300"
+data-ps4="200"
+data-secondary="150">
+<img src="images/awayout.avif">
+<h3>A Way Out</h3>
+<p>550 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="850"
+data-ps4="0"
+data-secondary="700">
+<img src="images/astrobot.webp">
+<h3>Astro Bot</h3>
+<p>1500 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="400"
+data-ps4="250"
+data-secondary="150">
+<img src="images/cod_bo3.jpg">
+<h3>Call of Duty: Black Ops 3</h3>
+<p>600 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="450"
+data-ps4="350"
+data-secondary="200">
+<img src="images/cod_bo4.avif">
+<h3>Call of Duty: Black Ops 4</h3>
+<p>800 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="750"
+data-ps4="200"
+data-secondary="300">
+<img src="images/bo7.jpg">
+<h3>Call of Duty: Black Ops 7</h3>
+<p>1400 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="400"
+data-ps4="300"
+data-secondary="200">
+<img src="images/ittakestwo.webp">
+<h3>It Takes Two</h3>
+<p>750 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card"
+data-ps5="1300"
+data-ps4="0"
+data-secondary="1000">
+<img src="images/goy.webp">
+<h3>Ghost of yotei</h3>
+<p>2000 EGP</p>
+<button class="add-btn">Add To Cart</button>
+</div>
+<div class="card"
+ data-ps5="550"
+ data-ps4="350"
+  data-secondary="300">
+    <img src="images/lastofus2.jpg">
+    <h3>The Last of Us Part II</h3>
+    <p class="price">1000 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="550" data-ps4="400" data-secondary="350">
+    <img src="images/eldenring.jpg">
+    <h3>Elden Ring</h3>
+    <p class="price">1000 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="300" data-ps4="0" data-secondary="170">
+    <img src="images/hogwarts.jpg">
+    <h3>Hogwarts Legacy</h3>
+    <p class="price">600 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="350" data-ps4="0" data-secondary="200">
+    <img src="images/mk1.jpeg">
+    <h3>Mortal Kombat 1</h3>
+    <p class="price">450 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="600" data-ps4="0" data-secondary="400">
+    <img src="images/tekken8.jpg">
+    <h3>Tekken 8</h3>
+    <p class="price">900 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="400" data-ps4="300" data-secondary="200">
+    <img src="images/residentevil4.png">
+    <h3>Resident Evil 4 Remake</h3>
+     <p class="price">650 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="375" data-ps4="300" data-secondary="175">
+    <img src="images/farcry6.jpg">
+    <h3>Far Cry 6</h3>
+    <p class="price">700 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="900" data-ps4="0" data-secondary="500">
+    <img src="images/assassinscreed.avif">
+    <h3>Assassin's Creed Shadows</h3>
+    <p class="price">1400 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="400" data-ps4="300" data-secondary="200">
+    <img src="images/nfsunbound.png">
+    <h3>Need for Speed Unbound</h3>
+    <p class="price">600 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+<div class="card" data-ps5="1000" data-ps4="600" data-secondary="400">
+    <img src="images/f124.jpg">
+    <h3>F1 24</h3>
+    <p class="price">1000 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+<div class="card" data-ps5="1200" data-ps4="0" data-secondary="700">
+    <img src="images/f125.avif">
+    <h3>F1 25</h3>
+    <p class="price">1400 EGP</p>
+    <button class="add-btn">Add To Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<h3>Ps Games Store © 2026</h3>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
